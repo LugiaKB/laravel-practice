@@ -12,8 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('posts', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('ulid')->primary();
             $table->timestamps();
+            $table->string('title');
+            $table->text('content');
         });
     }
 
